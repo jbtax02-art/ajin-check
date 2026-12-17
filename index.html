@@ -41,7 +41,7 @@ body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic
 .ok{width:64px;height:64px;border-radius:50%;background:#1e2a44;color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto}
 .foot{color:#8a90a0;font-size:13px;text-align:center;padding:18px 0 28px}
 .skel{height:120px;border-radius:14px;background:#f1f2f5;margin-top:14px}
-.sum{margin:18px 0 6px;text-align:left;border-top:1px solid #eee}.sr{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #eee;font-size:14px}.editb{margin-top:14px;width:100%;padding:13px;border:1px solid #ccc;background:#fff;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit}
+.sum{margin:18px 0 6px;text-align:left;border-top:1px solid #eee}.sr{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #eee;font-size:14px}.lk{margin-top:14px;font-size:13px;color:#777;line-height:1.5}.editb{margin-top:14px;width:100%;padding:13px;border:1px solid #ccc;background:#fff;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit}
 </style>
 </head>
 <body>
@@ -69,7 +69,7 @@ const won=n=>Number(n).toLocaleString('ko-KR')+'원';
 let req=null;const pick={},memo={};
 function doneView(t){
   const rows=req?req.items.map(i=>'<div class="sr"><span>'+esc(i.merchant)+'</span><b>'+esc(i.choice||'-')+'</b></div>').join(''):'';
-  $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div><button type="button" id="edit" class="editb">답변 수정하기</button>':'')+'</div>';
+  $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div>'+(req.locked?'<p class="lk">회신 기한이 지나 수정할 수 없습니다.<br>변경이 필요하시면 세무회계 아진으로 연락 주세요.</p>':'<button type="button" id="edit" class="editb">답변 수정하기</button>'):'')+'</div>';
   $('send').hidden=true;$('msg').textContent='';
   const e=$('edit');if(e)e.onclick=()=>edit();
 }
@@ -82,6 +82,7 @@ function render(){
   $('chips').innerHTML='<span class="chip">'+esc(req.period)+'</span><span class="chip">회신 기한 '+esc(req.deadline)+'</span>';
   req.items.forEach(i=>{if(i.choice)pick[i.id]=i.choice;if(i.memo)memo[i.id]=i.memo});
   if(req.items.every(i=>i.done))return doneView('이미 제출하신 요청입니다');
+  if(req.locked){$('list').innerHTML='<div class="done"><b>회신 기한이 지났습니다</b><p>세무회계 아진으로 연락 주시면 확인해 드리겠습니다.</p></div>';$('send').hidden=true;return}
   edit();
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const id=b.closest('.card').dataset.id;pick[id]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('msg').textContent='';$('msg').className=''});
