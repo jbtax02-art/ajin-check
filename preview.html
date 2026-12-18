@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매입 사업용 확인 : 세무회계 아진</title>
+<meta property="og:title" content="[세무회계 아진] 2026년 2기 부가세 매입 확인 요청">
+<meta property="og:description" content="하반기(7~12월) 사용분 중 확인이 필요한 건입니다.">
+<meta property="og:image" content="https://jbtax02-art.github.io/ajin-check/og3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;background:#fff}
+.hero{background:#1e2a44;color:#fff;padding:28px 22px 26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.2px}
+.logo{width:34px;height:34px;border-radius:9px;background:#fff;color:#1e2a44;display:grid;place-items:center;font-weight:800;font-size:15px}
+.hero h1{font-size:26px;line-height:1.3;margin:22px 0 8px;font-weight:800;letter-spacing:-.5px}
+.hero p{font-size:15px;opacity:.85}
+.chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px;font-size:13px}
+.body{padding:8px 18px 28px}
+.card{border:1px solid #e3e6ec;border-radius:14px;padding:16px;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mer{font-weight:700;font-size:17px}
+.dt{color:#7a8090;font-size:13px;margin-top:2px}
+.amt{font-weight:800;font-size:18px;white-space:nowrap}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ch button{height:48px;font:inherit;font-weight:700;border:1.5px solid #d6dae2;background:#fff;color:#1b1f2a;border-radius:10px}
+.ch button.on{background:#1e2a44;border-color:#1e2a44;color:#fff}
+.memo{width:100%;margin-top:8px;height:44px;font:inherit;font-size:15px;padding:0 12px;border:1px solid #e3e6ec;border-radius:10px;background:#f6f7f9}
+#send{width:100%;height:54px;margin-top:22px;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;background:#fee500;color:#1b1f2a}
+#send:disabled{opacity:.6}
+#msg{margin-top:12px;text-align:center;font-size:15px}
+.err{color:#c0392b}
+.done{text-align:center;padding:48px 10px}
+.done b{display:block;font-size:22px;margin:14px 0 6px}
+.ok{width:64px;height:64px;border-radius:50%;background:#1e2a44;color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto}
+.foot{color:#8a90a0;font-size:13px;text-align:center;padding:18px 0 28px}
+.skel{height:120px;border-radius:14px;background:#f1f2f5;margin-top:14px}
+.sum{margin:18px 0 6px;text-align:left;border-top:1px solid #eee}.sr{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #eee;font-size:14px}.lk{margin-top:14px;font-size:13px;color:#777;line-height:1.5}.editb{margin-top:14px;width:100%;padding:13px;border:1px solid #ccc;background:#fff;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit}
+.auth{padding:8px 0 4px}
+.auth p{margin:0 0 14px;color:#444;font-size:15px}
+.auth input{width:100%;font-size:22px;letter-spacing:6px;text-align:center;padding:14px;border:1.5px solid #bbb;border-radius:12px;outline:none}
+.auth input:focus{border-color:#111}
+.auth button{width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700}
+.auth .hint{margin-top:10px;font-size:13px;color:#888}
+.sr small{display:block;color:#888;font-size:12px;font-weight:400}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eee;color:#222;margin-right:6px;vertical-align:1px}
+.memo.need{border-color:#c00!important;background:#fff6f6}
+.row2{display:flex;gap:6px}.row2 .memo{flex:1;min-width:0}.row2 .bno{flex:0 0 38%}.memo.cont{margin-top:6px}.bhint{font-size:12.5px;color:#666;line-height:1.6;margin:0 0 6px}.fl{display:block;margin:12px 0 4px;font-size:13px;font-weight:700;color:#444}.card .memo.cust,.card .memo.bno,.card .memo.cont{width:100%;box-sizing:border-box;margin-top:6px}.card .memo.cust{margin-top:10px}.fnote{margin:14px 2px 0;font-size:12px;color:#777;line-height:1.65}
+.mnote{display:block;margin-top:8px;font-size:12.5px;opacity:.75;line-height:1.55}
+.notice{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f4f4f4;color:#444;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<div class="brand">세무회계 아진<span style="opacity:.6;font-weight:500;margin-left:6px">我進</span></div>
+<h1>부가세 매입 확인</h1>
+<p id="meta">본인 확인 후 내역을 보실 수 있습니다.</p>
+<div class="chips" id="chips"></div>
+</div>
+<div class="body">
+<div id="list"><div class="skel"></div><div class="skel"></div></div>
+<p id="note" class="fnote" hidden></p>
+<button id="send" type="button" hidden>제출하기</button>
+<p id="msg" role="status"></p>
+</div>
+<p class="foot">세무회계 아진 : 김종빈 세무사 : 010-5194-4749</p>
+</div>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbwS9TqS3AZqQIRWgphaYB7a5QpBeG2DOhpbsMbYGDKQDWfVRc8B8karM-jK4hToQt1E/exec';
+const RID=new URLSearchParams(location.search).get('r')||'';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+const tag=n=>'<span class="tag">'+esc(n||'카드')+'</span>';
+const DL=d=>String(d||'').replace(/\((월|화|수|목|금|토|일)\)/,'($1요일)');
+let req=null,B='';const S=()=>req&&req.kind==='매출';const cust={},cont={},bno={};const pick={},memo={};
+function doneView(t){
+  const rows=req?req.items.map(i=>'<div class="sr"><span>'+esc(i.merchant)+'<small>'+tag(i.note)+esc(i.date)+'</small></span><b>'+esc(S()?(cust[i.id]||'-'):(i.choice||'-'))+'</b></div>').join(''):'';
+  $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div>'+(req.locked?'<p class="lk">회신 기한이 지나 수정할 수 없습니다.<br>변경이 필요하시면 세무회계 아진으로 연락 주세요.</p>':'<button type="button" id="edit" class="editb">답변 수정하기</button>'):'')+'</div>';
+  $('send').hidden=true;$('note').hidden=true;$('msg').textContent='';
+  const e=$('edit');if(e)e.onclick=()=>edit();
+}
+function edit(){
+  $('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><div class="ch"><button type="button" data-v="사업용"'+(pick[it.id]==='사업용'?' class="on"':'')+'>사업용</button><button type="button" data-v="개인용"'+(pick[it.id]==='개인용'?' class="on"':'')+'>개인용</button></div><input class="memo" placeholder="사용 내용 (필수) 예: 거래처 미팅 식대" value="'+esc(memo[it.id]||'')+'"></div>').join('');
+  if(S())$('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><input class="memo cust" placeholder="거래처 (필수) 예: 홍길동님 / ○○상사" value="'+esc(cust[it.id]||'')+'"><input class="memo bno" inputmode="numeric" maxlength="14" placeholder="등록번호 (선택)" value="'+esc(bno[it.id]||'')+'"><input class="memo cont" placeholder="거래 내용 (필수) 예: 신고 수수료" value="'+esc(cont[it.id]||'')+'"></div>').join('');
+  $('note').innerHTML=(S()?'※ 등록번호 : 사업자 000-00-00000 / 개인 900510-1******<br>':'')+'※ 회신 기한('+esc(DL(req.deadline))+') 이후에는 수정할 수 없습니다.<br>※ '+(S()?'회신이 없는 건은 일반 매출로 신고됩니다.':'회신이 없는 건은 경비에서 제외되거나 접대비(기업업무추진비)로 처리될 수 있습니다.');$('note').hidden=false;$('send').hidden=false;$('send').disabled=false;$('send').textContent=req.items.some(i=>i.done)?'수정 내용 제출하기':'제출하기';
+}
+function render(){
+  document.querySelector('h1').textContent=S()?'부가세 매출 확인':'부가세 매입 확인';document.title=(S()?'매출':'매입')+' 확인 : 세무회계 아진';
+  $('meta').innerHTML=esc(req.client)+(S()?' 대표님, 부가세 신고 전에 아래 매출 건의 거래처와 거래 내용 확인 부탁드립니다.':' 대표님, 부가세 신고 전에 아래 매입 건이 사업과 관련된 지출인지 확인 부탁드립니다.');
+  $('chips').innerHTML='<span class="chip">'+esc(req.period)+'</span><span class="chip">회신 기한 '+esc(DL(req.deadline))+'</span>';
+  req.items.forEach(i=>{if(i.choice)pick[i.id]=i.choice;if(i.memo)memo[i.id]=i.memo;if(S()&&i.memo){const m=String(i.memo).match(/^거래처: (.*?)(?: \((\d{3}-\d{2}-\d{5}|\d{6}-\d\*{6})\))? \/ 내용: (.*)$/);if(m){cust[i.id]=m[1];bno[i.id]=m[2]||'';cont[i.id]=m[3]}}});
+  if(req.items.every(i=>i.done))return doneView('이미 제출하신 요청입니다');
+  if(req.locked){$('list').innerHTML='<div class="done"><b>회신 기한이 지났습니다</b><p>세무회계 아진으로 연락 주시면 확인해 드리겠습니다.</p></div>';$('send').hidden=true;$('note').hidden=true;return}
+  edit();
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const id=b.closest('.card').dataset.id;pick[id]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('msg').textContent='';$('msg').className=''});
+$('list').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('memo'))return;const id=t.closest('.card').dataset.id;if(t.classList.contains('cust'))cust[id]=t.value;else if(t.classList.contains('cont'))cont[id]=t.value;else if(t.classList.contains('bno'))bno[id]=t.value;else memo[id]=t.value});
+$('send').addEventListener('click',()=>{
+  if(S()){const bad=req.items.filter(i=>!String(cust[i.id]||'').trim()||!String(cont[i.id]||'').trim());document.querySelectorAll('.card').forEach(c=>{const id=c.dataset.id;c.querySelector('.cust').classList.toggle('need',!String(cust[id]||'').trim());c.querySelector('.cont').classList.toggle('need',!String(cont[id]||'').trim())});if(bad.length){$('msg').className='err';$('msg').textContent=bad.length+'건의 거래처 또는 거래 내용이 비어 있습니다.';return}const badb=req.items.filter(i=>{const d=String(bno[i.id]||'').replace(/\D/g,'');return d&&d.length!==10&&!(d.length===7&&/[1-4]$/.test(d))});if(badb.length){$('msg').className='err';$('msg').textContent='사업자등록번호 10자리, 개인은 생년월일+성별 7자리(예: 900510-1)로 적어 주세요.';return}req.items.forEach(i=>{const d=String(bno[i.id]||'').replace(/\D/g,'');pick[i.id]='매출확인';memo[i.id]='거래처: '+cust[i.id].trim()+(d?' ('+(d.length===10?d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5):d.slice(0,6)+'-'+d.slice(6)+'******')+')':'')+' / 내용: '+cont[i.id].trim()});req.items.forEach(i=>{i._t=pick[i.id]})}
+  const miss=req.items.filter(i=>!pick[i.id]);
+  if(miss.length){$('msg').className='err';$('msg').textContent=miss.length+'건이 아직 선택되지 않았습니다.';return}
+  const nomemo=req.items.filter(i=>!String(memo[i.id]||'').trim());
+  document.querySelectorAll('.card').forEach(c=>c.querySelector('.memo').classList.toggle('need',!String(memo[c.dataset.id]||'').trim()));
+  if(nomemo.length){$('msg').className='err';$('msg').textContent=nomemo.length+'건의 사용 내용이 비어 있습니다. 건별로 어떤 지출인지 적어 주세요.';return}
+  const answers={};req.items.forEach(i=>answers[i.id]={choice:pick[i.id],memo:memo[i.id]||''});
+  $('send').disabled=true;$('msg').className='';$('msg').textContent='제출 중입니다';
+  fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({rid:RID,answers,b:B})})
+    .then(()=>{req.items.forEach(i=>{i.done=true;i.choice=pick[i.id]});doneView('제출되었습니다')})
+    .catch(()=>{$('send').disabled=false;$('msg').className='err';$('msg').textContent='제출에 실패했습니다. 다시 눌러 주세요.'});
+});
+function authView(m,err){
+  $('chips').innerHTML='';$('send').hidden=true;$('note').hidden=true;
+  $('list').innerHTML='<form class="auth" id="af"><p>대표자 생년월일 6자리를 입력해 주세요.<br><span style="font-size:13px;color:#888">예) 1990년 5월 10일생 → 900510</span></p><input id="bd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="6자리 숫자"><button type="submit">확인</button><p class="hint">'+(m||'')+'</p></form>';
+  if(err)$('list').querySelector('.hint').style.color='#c00';
+  $('bd').focus();
+  $('af').onsubmit=e=>{e.preventDefault();const v=$('bd').value.replace(/\D/g,'');if(v.length!==6){$('list').querySelector('.hint').textContent='6자리 숫자로 입력해 주세요.';return}load(v)};
+}
+function stop(t){$('meta').textContent=t;$('list').innerHTML='';$('chips').innerHTML='';$('send').hidden=true;$('note').hidden=true}
+function load(b){
+  $('list').querySelector('button[type=submit]').disabled=true;
+  fetch(API+'?api=1&r='+encodeURIComponent(RID)+'&b='+encodeURIComponent(b)).then(r=>r.json()).then(r=>{
+    if(!r||r.reason==='nodata')return stop('확인할 내역이 없습니다. 링크를 다시 확인해 주세요.');
+    if(r.reason==='nobirth')return stop('본인 확인 정보가 등록되지 않았습니다. 세무회계 아진으로 연락 주세요.');
+    if(!r.auth)return authView('생년월일이 일치하지 않습니다. 다시 입력해 주세요.',true);
+    B=b;r.items.sort((a,c)=>String(a.date).localeCompare(String(c.date)));req=r;render();
+  }).catch(()=>authView('내역을 불러오지 못했습니다. 다시 눌러 주세요.',true));
+}
+if(!RID)stop('링크가 올바르지 않습니다.');
+else authView();
+}
+</script>
+</body>
+</html>
