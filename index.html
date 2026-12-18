@@ -85,8 +85,8 @@ let req=null,B='';const S=()=>req&&req.kind==='매출';const SI=i=>((i&&i.kind)|
 function doneView(t){
   const nm=m=>String(m||'').replace(/\s*\(거래처 미확인\)/,'').trim();
   const SL=req?req.items.filter(SI):[],PL=req?req.items.filter(i=>!SI(i)):[];
-  const rS=i=>'<div class="sr"><small class="sk">'+esc(nm(i.merchant))+'</small><span></span><b class="st">'+esc(cust[i.id]||'-')+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(i.date)+(cont[i.id]?' · '+esc(cont[i.id]):'')+'</small><span></span></div>';
-  const rP=i=>{const c=i.choice||pick[i.id]||'';const mm=memo[i.id]||i.memo||'';return '<div class="sr"><b class="st">'+esc(i.merchant)+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+(i.note?esc(i.note)+' · ':'')+esc(i.date)+(mm?' · '+esc(mm):'')+'</small><span class="bd'+(c==='개인용'?' pv':'')+'">'+esc(c?c+' 확정':'미선택')+'</span></div>'};
+  const rS=i=>'<div class="sr"><small class="sk">'+esc(i.date)+' · '+esc(nm(i.merchant))+'</small><span></span><b class="st">'+esc(cust[i.id]||'-')+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(cont[i.id]||'')+'</small><span></span></div>';
+  const rP=i=>{const c=i.choice||pick[i.id]||'';const mm=memo[i.id]||i.memo||'';return '<div class="sr"><small class="sk">'+esc(i.date)+(i.note?' · '+esc(i.note):'')+'</small><span></span><b class="st">'+esc(i.merchant)+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(mm)+'</small><span class="bd'+(c==='개인용'?' pv':'')+'">'+esc(c?c+' 확정':'미선택')+'</span></div>'};
   const grp=(h,a,f)=>a.length?'<div class="sg"><div class="sh">'+h+' <span>'+a.length+'건</span></div>'+a.map(f).join('')+'</div>':'';
   const rows=req?grp('① 매출 확인',SL,rS)+grp('② 매입 확인',PL,rP):'';
   $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div>'+(req.locked?'<p class="lk">회신 기한이 지나 수정할 수 없습니다.<br>변경이 필요하시면 세무회계 아진으로 연락 주세요.</p>':'<button type="button" id="edit" class="editb">답변 수정하기</button>'):'')+'</div>';
