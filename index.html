@@ -51,6 +51,7 @@ body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic
 .sr small{display:block;color:#888;font-size:12px;font-weight:400}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eee;color:#222;margin-right:6px;vertical-align:1px}
 .memo.need{border-color:#c00!important;background:#fff6f6}
+.memo.cont{margin-top:6px}
 .mnote{display:block;margin-top:8px;font-size:12.5px;opacity:.75;line-height:1.55}
 .notice{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f4f4f4;color:#444;font-size:13px;line-height:1.6}
 </style>
@@ -78,28 +79,31 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>Number(n).toLocaleString('ko-KR')+'원';
 const tag=n=>'<span class="tag">'+esc(n||'카드')+'</span>';
-let req=null,B='';const pick={},memo={};
+let req=null,B='';const S=()=>req&&req.kind==='매출';const cust={},cont={};const pick={},memo={};
 function doneView(t){
-  const rows=req?req.items.map(i=>'<div class="sr"><span>'+esc(i.merchant)+'<small>'+tag(i.note)+esc(i.date)+'</small></span><b>'+esc(i.choice||'-')+'</b></div>').join(''):'';
+  const rows=req?req.items.map(i=>'<div class="sr"><span>'+esc(i.merchant)+'<small>'+tag(i.note)+esc(i.date)+'</small></span><b>'+esc(S()?(cust[i.id]||'-'):(i.choice||'-'))+'</b></div>').join(''):'';
   $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div>'+(req.locked?'<p class="lk">회신 기한이 지나 수정할 수 없습니다.<br>변경이 필요하시면 세무회계 아진으로 연락 주세요.</p>':'<button type="button" id="edit" class="editb">답변 수정하기</button>'):'')+'</div>';
   $('send').hidden=true;$('msg').textContent='';
   const e=$('edit');if(e)e.onclick=()=>edit();
 }
 function edit(){
   $('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><div class="ch"><button type="button" data-v="사업용"'+(pick[it.id]==='사업용'?' class="on"':'')+'>사업용</button><button type="button" data-v="개인용"'+(pick[it.id]==='개인용'?' class="on"':'')+'>개인용</button></div><input class="memo" placeholder="사용 내용 (필수) 예: 거래처 미팅 식대" value="'+esc(memo[it.id]||'')+'"></div>').join('');
+  if(S())$('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><input class="memo cust" placeholder="거래처 (필수) 예: 홍길동 / ○○상사" value="'+esc(cust[it.id]||'')+'"><input class="memo cont" placeholder="거래 내용 (필수) 예: 양도소득세 신고수수료" value="'+esc(cont[it.id]||'')+'"></div>').join('');
   $('send').hidden=false;$('send').disabled=false;$('send').textContent=req.items.some(i=>i.done)?'수정 내용 제출하기':'제출하기';
 }
 function render(){
-  $('meta').innerHTML=esc(req.client)+' 대표님, 부가세 신고 전에 아래 매입 건이 사업과 관련된 지출인지 확인 부탁드립니다.<span class="mnote">회신 기한('+esc(req.deadline)+') 이후에는 수정할 수 없으며, 회신이 없는 건은 경비에서 제외되거나 접대비(기업업무추진비)로 처리될 수 있습니다.</span>';
+  document.querySelector('h1').textContent=S()?'부가세 매출 확인':'부가세 매입 확인';document.title=(S()?'매출':'매입')+' 확인 : 세무회계 아진';
+  $('meta').innerHTML=esc(req.client)+(S()?' 대표님, 부가세 신고 전에 아래 매출 건의 거래처와 거래 내용 확인 부탁드립니다.':' 대표님, 부가세 신고 전에 아래 매입 건이 사업과 관련된 지출인지 확인 부탁드립니다.')+'<span class="mnote">'+(S()?'회신 기한('+esc(req.deadline)+') 이후에는 수정할 수 없으며, 회신이 없는 건은 확인된 자료 기준으로 신고됩니다.</span>':'회신 기한('+esc(req.deadline)+') 이후에는 수정할 수 없으며, 회신이 없는 건은 경비에서 제외되거나 접대비(기업업무추진비)로 처리될 수 있습니다.</span>');
   $('chips').innerHTML='<span class="chip">'+esc(req.period)+'</span><span class="chip">회신 기한 '+esc(req.deadline)+'</span>';
-  req.items.forEach(i=>{if(i.choice)pick[i.id]=i.choice;if(i.memo)memo[i.id]=i.memo});
+  req.items.forEach(i=>{if(i.choice)pick[i.id]=i.choice;if(i.memo)memo[i.id]=i.memo;if(S()&&i.memo){const m=String(i.memo).match(/^거래처: (.*?) \/ 내용: (.*)$/);if(m){cust[i.id]=m[1];cont[i.id]=m[2]}}});
   if(req.items.every(i=>i.done))return doneView('이미 제출하신 요청입니다');
   if(req.locked){$('list').innerHTML='<div class="done"><b>회신 기한이 지났습니다</b><p>세무회계 아진으로 연락 주시면 확인해 드리겠습니다.</p></div>';$('send').hidden=true;return}
   edit();
 }
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const id=b.closest('.card').dataset.id;pick[id]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('msg').textContent='';$('msg').className=''});
-$('list').addEventListener('input',e=>{if(e.target.classList.contains('memo'))memo[e.target.closest('.card').dataset.id]=e.target.value});
+$('list').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('memo'))return;const id=t.closest('.card').dataset.id;if(t.classList.contains('cust'))cust[id]=t.value;else if(t.classList.contains('cont'))cont[id]=t.value;else memo[id]=t.value});
 $('send').addEventListener('click',()=>{
+  if(S()){const bad=req.items.filter(i=>!String(cust[i.id]||'').trim()||!String(cont[i.id]||'').trim());document.querySelectorAll('.card').forEach(c=>{const id=c.dataset.id;c.querySelector('.cust').classList.toggle('need',!String(cust[id]||'').trim());c.querySelector('.cont').classList.toggle('need',!String(cont[id]||'').trim())});if(bad.length){$('msg').className='err';$('msg').textContent=bad.length+'건의 거래처 또는 거래 내용이 비어 있습니다.';return}req.items.forEach(i=>{pick[i.id]='매출확인';memo[i.id]='거래처: '+cust[i.id].trim()+' / 내용: '+cont[i.id].trim()})}
   const miss=req.items.filter(i=>!pick[i.id]);
   if(miss.length){$('msg').className='err';$('msg').textContent=miss.length+'건이 아직 선택되지 않았습니다.';return}
   const nomemo=req.items.filter(i=>!String(memo[i.id]||'').trim());
