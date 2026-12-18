@@ -50,6 +50,7 @@ body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic
 .auth .hint{margin-top:10px;font-size:13px;color:#888}
 .sr small{display:block;color:#888;font-size:12px;font-weight:400}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eee;color:#222;margin-right:6px;vertical-align:1px}
+.mnote{display:block;margin-top:8px;font-size:12.5px;opacity:.75;line-height:1.55}
 .notice{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f4f4f4;color:#444;font-size:13px;line-height:1.6}
 </style>
 </head>
@@ -65,7 +66,6 @@ body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic
 <div id="list"><div class="skel"></div><div class="skel"></div></div>
 <button id="send" type="button" hidden>제출하기</button>
 <p id="msg" role="status"></p>
-<p class="notice" id="notice" hidden></p>
 </div>
 <p class="foot">세무회계 아진 : 김종빈 세무사 : 010-5194-4749</p>
 </div>
@@ -89,9 +89,8 @@ function edit(){
   $('send').hidden=false;$('send').disabled=false;$('send').textContent=req.items.some(i=>i.done)?'수정 내용 제출하기':'제출하기';
 }
 function render(){
-  $('meta').textContent=req.client+' 대표님, 부가세 신고 전에 아래 매입 건이 사업과 관련된 지출인지 확인 부탁드립니다.';
+  $('meta').innerHTML=esc(req.client)+' 대표님, 부가세 신고 전에 아래 매입 건이 사업과 관련된 지출인지 확인 부탁드립니다.<span class="mnote">회신 기한('+esc(req.deadline)+') 이후에는 수정할 수 없으며, 회신이 없는 건은 경비에서 제외되거나 접대비(기업업무추진비)로 처리될 수 있습니다.</span>';
   $('chips').innerHTML='<span class="chip">'+esc(req.period)+'</span><span class="chip">회신 기한 '+esc(req.deadline)+'</span>';
-  $('notice').hidden=false;$('notice').innerHTML='회신은 '+esc(req.deadline)+'까지 가능하며, 이후에는 수정할 수 없습니다.<br>기한까지 회신이 없는 건은 사업 관련 여부를 확인하기 어려워, 경비에서 제외되거나 접대비(기업업무추진비) 등으로 처리될 수 있는 점 양해 부탁드립니다.';
   req.items.forEach(i=>{if(i.choice)pick[i.id]=i.choice;if(i.memo)memo[i.id]=i.memo});
   if(req.items.every(i=>i.done))return doneView('이미 제출하신 요청입니다');
   if(req.locked){$('list').innerHTML='<div class="done"><b>회신 기한이 지났습니다</b><p>세무회계 아진으로 연락 주시면 확인해 드리겠습니다.</p></div>';$('send').hidden=true;return}
@@ -120,9 +119,8 @@ function load(b){
   $('list').querySelector('button[type=submit]').disabled=true;
   fetch(API+'?api=1&r='+encodeURIComponent(RID)+'&b='+encodeURIComponent(b)).then(r=>r.json()).then(r=>{
     if(!r||r.reason==='nodata')return stop('확인할 내역이 없습니다. 링크를 다시 확인해 주세요.');
-    if(r.reason==='blocked')return stop('입력 횟수를 초과했습니다. 세무회계 아진(010-5194-4749)으로 연락 주세요.');
     if(r.reason==='nobirth')return stop('본인 확인 정보가 등록되지 않았습니다. 세무회계 아진으로 연락 주세요.');
-    if(!r.auth)return authView('생년월일이 일치하지 않습니다. (남은 횟수 '+r.left+'회)',true);
+    if(!r.auth)return authView('생년월일이 일치하지 않습니다. 다시 입력해 주세요.',true);
     B=b;r.items.sort((a,c)=>String(a.date).localeCompare(String(c.date)));req=r;render();
   }).catch(()=>authView('내역을 불러오지 못했습니다. 다시 눌러 주세요.',true));
 }
