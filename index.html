@@ -157,6 +157,13 @@ body{background:#f2f4f6;color:#191f28;letter-spacing:-.2px;-webkit-font-smoothin
 .ss{font-size:12.5px}
 .bd{font-size:11.5px;padding:2px 8px}
 .editb{font-size:14.5px;padding:14px;border-radius:14px}
+
+.pl{display:flex;gap:6px;align-items:center;min-width:0;margin-bottom:2px}
+.pd,.pk{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pd{background:#f2f4f6;color:#4e5968}
+.pk{background:#e8f3ff;color:#1b64da}
+.dt{display:flex;gap:6px;align-items:center;margin-top:6px}
+.dt .tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:7px;font-size:12px;margin:0;background:#e8f3ff;color:#1b64da}
 </style>
 </head>
 <body>
@@ -188,8 +195,9 @@ let req=null,B='';const S=()=>req&&req.kind==='매출';const SI=i=>((i&&i.kind)|
 function doneView(t){
   const nm=m=>String(m||'').replace(/\s*\(거래처 미확인\)/,'').trim();
   const SL=req?req.items.filter(SI):[],PL=req?req.items.filter(i=>!SI(i)):[];
-  const rS=i=>'<div class="sr"><small class="sk">'+esc(i.date)+' · '+esc(nm(i.merchant))+'</small><span></span><b class="st">'+esc(cust[i.id]||'-')+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(cont[i.id]||'')+'</small><span></span></div>';
-  const rP=i=>{const c=i.choice||pick[i.id]||'';const mm=memo[i.id]||i.memo||'';return '<div class="sr"><small class="sk">'+esc(i.date)+(i.note?' · '+esc(i.note):'')+'</small><span></span><b class="st">'+esc(i.merchant)+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(mm)+'</small><span class="bd'+(c==='개인용'?' pv':'')+'">'+esc(c?c+' 확정':'미선택')+'</span></div>'};
+  const pills=(d,k)=>'<div class="pl"><span class="pd">'+esc(d)+'</span>'+(k?'<span class="pk">'+esc(k)+'</span>':'')+'</div>';
+  const rS=i=>'<div class="sr">'+pills(i.date,nm(i.merchant))+'<span></span><b class="st">'+esc(cust[i.id]||'-')+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(cont[i.id]||'')+'</small><span></span></div>';
+  const rP=i=>{const c=i.choice||pick[i.id]||'';const mm=memo[i.id]||i.memo||'';return '<div class="sr">'+pills(i.date,i.note)+'<span></span><b class="st">'+esc(i.merchant)+'</b><b class="sa">'+esc(won(i.amount))+'</b><small class="ss">'+esc(mm)+'</small><span class="bd'+(c==='개인용'?' pv':'')+'">'+esc(c?c+' 확정':'미선택')+'</span></div>'};
   const grp=(h,a,f)=>a.length?'<div class="sg"><div class="sh">'+h+' <span>'+a.length+'건</span></div>'+a.map(f).join('')+'</div>':'';
   const rows=req?grp('① 매출 확인',SL,rS)+grp('② 매입 확인',PL,rP):'';
   $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div>'+(req.locked?'<p class="lk">회신 기한이 지나 수정할 수 없습니다.<br>변경이 필요하시면 세무회계 아진으로 연락 주세요.</p>':'<button type="button" id="edit" class="editb">답변 수정하기</button>'):'')+'</div>';
@@ -197,8 +205,8 @@ function doneView(t){
   const e=$('edit');if(e)e.onclick=()=>edit();
 }
 function edit(){
-  const cP=it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><div class="ch"><button type="button" data-v="사업용"'+(pick[it.id]==='사업용'?' class="on"':'')+'>사업용</button><button type="button" data-v="개인용"'+(pick[it.id]==='개인용'?' class="on"':'')+'>개인용</button></div><input class="memo" placeholder="사용 내용 (필수) 예: 거래처 미팅 식대" value="'+esc(memo[it.id]||'')+'"></div>';
-  const cS=it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><input class="memo cust" placeholder="거래처 (필수) 예: 홍길동님 / ○○상사" value="'+esc(cust[it.id]||'')+'"><input class="memo cont" placeholder="거래 내용 (필수) 예: 신고 수수료" value="'+esc(cont[it.id]||'')+'"></div>';
+  const cP=it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+'<span class="pd">'+esc(it.date)+'</span>'+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><div class="ch"><button type="button" data-v="사업용"'+(pick[it.id]==='사업용'?' class="on"':'')+'>사업용</button><button type="button" data-v="개인용"'+(pick[it.id]==='개인용'?' class="on"':'')+'>개인용</button></div><input class="memo" placeholder="사용 내용 (필수) 예: 거래처 미팅 식대" value="'+esc(memo[it.id]||'')+'"></div>';
+  const cS=it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+'<span class="pd">'+esc(it.date)+'</span>'+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><input class="memo cust" placeholder="거래처 (필수) 예: 홍길동님 / ○○상사" value="'+esc(cust[it.id]||'')+'"><input class="memo cont" placeholder="거래 내용 (필수) 예: 신고 수수료" value="'+esc(cont[it.id]||'')+'"></div>';
   const mix=HAS('매출')&&HAS('매입');const sec=(t,d,n)=>mix?'<div class="sec"><b>'+t+' <span>'+n+'건</span></b><small>'+d+'</small></div>':'';
   const sal=req.items.filter(SI),pur=req.items.filter(i=>!SI(i));
   $('list').innerHTML=(sal.length?(mix?'<div class="grp">':'')+sec('① 매출 확인','거래처와 거래 내용을 적어 주세요',sal.length)+sal.map(cS).join('')+(mix?'</div>':''):'')+(pur.length?(mix?'<div class="grp">':'')+sec('② 매입 확인','사업용 / 개인용을 골라 주세요',pur.length)+pur.map(cP).join('')+(mix?'</div>':''):'');
