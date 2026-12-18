@@ -109,7 +109,7 @@ $('send').addEventListener('click',()=>{
 });
 function authView(m,err){
   $('chips').innerHTML='';$('send').hidden=true;
-  $('list').innerHTML='<form class="auth" id="af"><p>대표자 생년월일 6자리를 입력해 주세요.</p><input id="bd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="예) 930529"><button type="submit">확인</button><p class="hint">'+(m||'')+'</p></form>';
+  $('list').innerHTML='<form class="auth" id="af"><p>대표자 생년월일 6자리를 입력해 주세요.</p><input id="bd" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="예) 910101"><button type="submit">확인</button><p class="hint">'+(m||'')+'</p></form>';
   if(err)$('list').querySelector('.hint').style.color='#c00';
   $('bd').focus();
   $('af').onsubmit=e=>{e.preventDefault();const v=$('bd').value.replace(/\D/g,'');if(v.length!==6){$('list').querySelector('.hint').textContent='6자리 숫자로 입력해 주세요.';return}load(v)};
