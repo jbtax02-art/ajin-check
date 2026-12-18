@@ -41,7 +41,7 @@ body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic
 .ok{width:64px;height:64px;border-radius:50%;background:#1e2a44;color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto}
 .foot{color:#8a90a0;font-size:13px;text-align:center;padding:18px 0 28px}
 .skel{height:120px;border-radius:14px;background:#f1f2f5;margin-top:14px}
-.sum{margin:18px 0 6px;text-align:left;border-top:1px solid #eee}.sr{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #eee;font-size:14px}.lk{margin-top:14px;font-size:13px;color:#777;line-height:1.5}.editb{margin-top:14px;width:100%;padding:13px;border:1px solid #ccc;background:#fff;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit}
+.sum{margin:18px 0 6px;text-align:left}.sg{border:1px solid #d6d6d6;border-radius:12px;margin:0 0 14px;overflow:hidden}.sh{background:#1f2937;color:#fff;font-size:14px;font-weight:700;padding:10px 12px}.sh span{font-weight:400;opacity:.8}.sr{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-top:1px solid #eee;font-size:14px;background:#fff}.sr:first-of-type{border-top:0}.sl{min-width:0}.sl b{display:block;font-size:14px;color:#111}.sl small{display:block;margin-top:3px;font-size:12.5px;color:#777;line-height:1.45}.sa{text-align:right;white-space:nowrap;font-weight:700;font-size:14px}.bd{display:block;margin-top:5px;font-size:12px;font-weight:700;color:#1f2937;background:#e8ebf0;border-radius:6px;padding:2px 7px}.bd.pv{background:#f3f3f3;color:#666}.lk{margin-top:14px;font-size:13px;color:#777;line-height:1.5}.editb{margin-top:14px;width:100%;padding:13px;border:1px solid #ccc;background:#fff;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit}
 .auth{padding:8px 0 4px}
 .auth p{margin:0 0 14px;color:#444;font-size:15px}
 .auth input{width:100%;font-size:22px;letter-spacing:6px;text-align:center;padding:14px;border:1.5px solid #bbb;border-radius:12px;outline:none}
@@ -83,7 +83,12 @@ const tag=n=>'<span class="tag">'+esc(n||'카드')+'</span>';
 const DL=d=>String(d||'').replace(/\((월|화|수|목|금|토|일)\)/,'($1요일)');
 let req=null,B='';const S=()=>req&&req.kind==='매출';const SI=i=>((i&&i.kind)||(req&&req.kind))==='매출';const HAS=k=>req&&req.items.some(i=>k==='매출'?SI(i):!SI(i));const cust={},cont={},bno={};const pick={},memo={};
 function doneView(t){
-  const rows=req?req.items.map(i=>'<div class="sr"><span>'+esc(i.merchant)+'<small>'+tag(i.note)+esc(i.date)+'</small></span><b>'+esc(SI(i)?(cust[i.id]||'-'):(i.choice||'-'))+'</b></div>').join(''):'';
+  const nm=m=>String(m||'').replace(/\s*\(거래처 미확인\)/,'').trim();
+  const SL=req?req.items.filter(SI):[],PL=req?req.items.filter(i=>!SI(i)):[];
+  const rS=i=>'<div class="sr"><div class="sl"><b>'+esc(nm(i.merchant))+(cust[i.id]?' · '+esc(cust[i.id]):'')+'</b><small>'+esc(i.date)+(cont[i.id]?' · '+esc(cont[i.id]):'')+'</small></div><div class="sa">'+esc(won(i.amount))+'</div></div>';
+  const rP=i=>{const c=i.choice||pick[i.id]||'';const mm=memo[i.id]||i.memo||'';return '<div class="sr"><div class="sl"><b>'+esc(i.merchant)+'</b><small>'+tag(i.note)+esc(i.date)+(mm?' · '+esc(mm):'')+'</small></div><div class="sa">'+esc(won(i.amount))+'<span class="bd'+(c==='개인용'?' pv':'')+'">'+esc(c?c+' 확정':'미선택')+'</span></div></div>'};
+  const grp=(h,a,f)=>a.length?'<div class="sg"><div class="sh">'+h+' <span>'+a.length+'건</span></div>'+a.map(f).join('')+'</div>':'';
+  const rows=req?grp('① 매출 확인',SL,rS)+grp('② 매입 확인',PL,rP):'';
   $('list').innerHTML='<div class="done"><div class="ok">✓</div><b>'+t+'</b><p>확인해 주셔서 감사합니다.</p>'+(rows?'<div class="sum">'+rows+'</div>'+(req.locked?'<p class="lk">회신 기한이 지나 수정할 수 없습니다.<br>변경이 필요하시면 세무회계 아진으로 연락 주세요.</p>':'<button type="button" id="edit" class="editb">답변 수정하기</button>'):'')+'</div>';
   $('send').hidden=true;$('note').hidden=true;$('msg').textContent='';
   const e=$('edit');if(e)e.onclick=()=>edit();
