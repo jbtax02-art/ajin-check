@@ -51,7 +51,7 @@ body{background:#eef0f4;color:#1b1f2a;font:16px/1.55 Pretendard,"Apple SD Gothic
 .sr small{display:block;color:#888;font-size:12px;font-weight:400}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eee;color:#222;margin-right:6px;vertical-align:1px}
 .memo.need{border-color:#c00!important;background:#fff6f6}
-.row2{display:flex;gap:6px}.row2 .memo{flex:1;min-width:0}.row2 .bno{flex:0 0 38%}.memo.cont{margin-top:6px}
+.row2{display:flex;gap:6px}.row2 .memo{flex:1;min-width:0}.row2 .bno{flex:0 0 38%}.memo.cont{margin-top:6px}.fl{display:block;margin:12px 0 4px;font-size:13px;font-weight:700;color:#444}.card .memo.cust,.card .memo.bno,.card .memo.cont{width:100%;box-sizing:border-box;margin-top:0}
 .mnote{display:block;margin-top:8px;font-size:12.5px;opacity:.75;line-height:1.55}
 .notice{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f4f4f4;color:#444;font-size:13px;line-height:1.6}
 </style>
@@ -89,7 +89,7 @@ function doneView(t){
 }
 function edit(){
   $('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><div class="ch"><button type="button" data-v="사업용"'+(pick[it.id]==='사업용'?' class="on"':'')+'>사업용</button><button type="button" data-v="개인용"'+(pick[it.id]==='개인용'?' class="on"':'')+'>개인용</button></div><input class="memo" placeholder="사용 내용 (필수) 예: 거래처 미팅 식대" value="'+esc(memo[it.id]||'')+'"></div>').join('');
-  if(S())$('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><div class="row2"><input class="memo cust" placeholder="거래처 (예: 홍길동님 / ○○상사)" value="'+esc(cust[it.id]||'')+'"><input class="memo bno" inputmode="numeric" maxlength="12" placeholder="등록번호 (선택)" value="'+esc(bno[it.id]||'')+'"></div><input class="memo cont" placeholder="어떤 매출인지 적어 주세요" value="'+esc(cont[it.id]||'')+'"></div>').join('');
+  if(S())$('list').innerHTML=req.items.map(it=>'<div class="card" data-id="'+esc(it.id)+'"><div class="top"><div><div class="mer">'+esc(it.merchant)+'</div><div class="dt">'+tag(it.note)+esc(it.date)+'</div></div><div class="amt">'+esc(won(it.amount))+'</div></div><label class="fl">거래처 (필수)</label><input class="memo cust" placeholder="예: 홍길동님 / ○○상사" value="'+esc(cust[it.id]||'')+'"><label class="fl">등록번호 (선택)</label><input class="memo bno" inputmode="numeric" maxlength="14" placeholder="사업자: 123-45-67890 / 개인: 900510-1" value="'+esc(bno[it.id]||'')+'"><label class="fl">거래 내용 (필수)</label><input class="memo cont" placeholder="어떤 매출인지 적어 주세요" value="'+esc(cont[it.id]||'')+'"></div>').join('');
   $('send').hidden=false;$('send').disabled=false;$('send').textContent=req.items.some(i=>i.done)?'수정 내용 제출하기':'제출하기';
 }
 function render(){
