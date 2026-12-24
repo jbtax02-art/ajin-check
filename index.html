@@ -282,20 +282,19 @@ function authView(m,err){
   $('af').onsubmit=e=>{e.preventDefault();const v=$('bd').value.replace(/\D/g,'');if(v.length!==6){$('list').querySelector('.hint').textContent='6자리 숫자로 입력해 주세요.';return}load(v)};
   $('bd').oninput=e=>{const v=e.target.value.replace(/\D/g,'');if(v.length===6)load(v)};
 }
-// 한 번 맞게 넣은 기기에서는 다시 묻지 않는다(이 기기에만 저장)
-function saved(v){try{if(v===undefined)return localStorage.getItem('ajin_b')||'';v?localStorage.setItem('ajin_b',v):localStorage.removeItem('ajin_b')}catch(e){}return ''}
 function stop(t){$('meta').textContent=t;$('list').innerHTML='';$('chips').innerHTML='';$('send').hidden=true;$('note').hidden=true}
-function load(b,auto){
-  const bt=$('list').querySelector('button[type=submit]');if(bt.disabled)return;bt.disabled=true;$('bd').readOnly=true;if(!auto)$('list').querySelector('.hint').textContent='확인하는 중입니다.';
+function load(b){
+  const bt=$('list').querySelector('button[type=submit]');if(bt.disabled)return;bt.disabled=true;$('bd').readOnly=true;$('list').querySelector('.hint').textContent='확인하는 중입니다.';
   fetch(API+'?api=1&r='+encodeURIComponent(RID)+'&b='+encodeURIComponent(b)).then(r=>r.json()).then(r=>{
     if(!r||r.reason==='nodata')return stop('확인할 내역이 없습니다. 링크를 다시 확인해 주세요.');
     if(r.reason==='nobirth')return stop('본인 확인 정보가 등록되지 않았습니다. 세무회계 아진으로 연락 주세요.');
-    if(!r.auth)return auto?authView():authView('생년월일이 일치하지 않습니다. 다시 입력해 주세요.',true);
-    saved(b);B=b;r.items.sort((a,c)=>String(a.date).localeCompare(String(c.date)));req=r;render();
+    if(!r.auth)return authView('생년월일이 일치하지 않습니다. 다시 입력해 주세요.',true);
+    B=b;r.items.sort((a,c)=>String(a.date).localeCompare(String(c.date)));req=r;render();
   }).catch(()=>authView('내역을 불러오지 못했습니다. 다시 눌러 주세요.',true));
 }
+try{localStorage.removeItem('ajin_b')}catch(e){} // 전에 저장된 생년월일을 지운다
 if(!RID)stop('링크가 올바르지 않습니다.');
-else{authView();const b=saved();if(b)load(b,true)}
+else authView();
 }
 </script>
 </body>
